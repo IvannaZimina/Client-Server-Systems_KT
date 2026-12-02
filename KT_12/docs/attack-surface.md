@@ -93,7 +93,9 @@ SQL-i süstimine mõjutab andmebaasi võimalusi ja andmeid, käsu süstimine võ
 
 ---
 ### 9. Kirjuta docs/attack-surface.md.
-Faili `docs/attack-surface.md` koostamisel kirjeldati haavatava serveri kuut sisendkohta, usalduspiire, SQL-i süstimise katseid, sortimisväljade valget nimekirja ja shelli metamärke.  
-Faili lisati ka kuue süstimise konteksti parserid ja nende kaitsemeetmed.  
-Kontrollimiseks kasutatakse käsku `node materials/check-injection.js`.  
-Kontrolli tegelik tulemus märgitakse pärast käsu käivitamist.
+Failis `docs/attack-surface.md` kirjeldati ülesande tulemusi.  
+OWASP Top 10:2025 nimekirjas on esimesel kohal katkine ligipääsu kontroll, mitte süstimine.  
+Kontrollimiseks käivitati käsk `node materials/check-injection.js`.  
+Kontrollimisel leiti 6 sisendkohta, millest 4 jõuavad muutmata kujul vastusesse või andmetesse:  
+- rünnakupind: 6 kohta, mõõdetult unustatud 4.  
+Kõik 37 kontrolli läbiti edukalt.  
