@@ -1,0 +1,28 @@
+# C15 Ex4 — ETTE ANTUD töövoog. check-ci.js annab ta sinu checkWorkflow(yaml)-le
+# nii tervena kui ka kärbituna.
+name: ehita-testi-juuruta
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm audit --audit-level=high
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    environment: production
+    runs-on: ubuntu-latest
+    steps:
+      - run: ./deploy.sh
+        env:
+          DB_URL: ${{ secrets.DB_URL }}
