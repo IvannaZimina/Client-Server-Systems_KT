@@ -1,0 +1,21 @@
+{
+  "name": "piletikassa-deploy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ETTE ANTUD pisike rakendus, mida C15 juurutab. Ta ei ole ülesanne.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "esbuild server.js --bundle --platform=node --format=cjs --outfile=dist/server.cjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "eslint": "^9.0.0"
+  },
+  "engines": { "node": ">=22" }
+}
